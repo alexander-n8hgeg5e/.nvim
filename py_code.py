@@ -206,7 +206,7 @@ for display in displays:
     cmd=["xclip", "-selection", "primary"] # 'primary' is  middle mouse , 'clipboard' ctrl-v
     p=subprocess.Popen(cmd,stdin=subprocess.PIPE,env=os.environ)
     p.communicate(input=data)
-    if p.returncode != 0 and re.match("\S+:[0-9.]+",display):
+    if p.returncode != 0 and re.match(r"\\S+:[0-9.]+",display):
         display = ":"+ display.split(":")[1]
         os.environ['DISPLAY']=display
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,env=os.environ)
@@ -227,7 +227,7 @@ for display in displays:
     cmd=["xclip", "-selection", "clipboard"] # 'primary' is  middle mouse , 'clipboard' ctrl-v
     p=subprocess.Popen(cmd,stdin=subprocess.PIPE,env=os.environ)
     p.communicate(input=data)
-    if p.returncode != 0 and re.match("\S+:[0-9.]+",display):
+    if p.returncode != 0 and re.match(r"\\S+:[0-9.]+",display):
         display = ":"+ display.split(":")[1]
         os.environ['DISPLAY']=display
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,env=os.environ)
