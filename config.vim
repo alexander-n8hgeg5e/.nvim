@@ -92,13 +92,15 @@ set cpoptions=
 set iskeyword=a-z,A-Z,48-57,_,-
 set keywordprg="man -s"
 set showfulltag
-set cscopetag
-set nocscoperelative
-set cscopepathcomp=2
-set cscopetagorder=1
-"set cscopequickfix=s+,c+,d+,i+,t+,e+,a+
-"set cscopequickfix=s-,c-,d-,i-,t-,e-,a-
-set cscopequickfix=
+if exists('+cscopetag')
+    set cscopetag
+    set nocscoperelative
+    set cscopepathcomp=2
+    set cscopetagorder=1
+    "set cscopequickfix=s+,c+,d+,i+,t+,e+,a+
+    "set cscopequickfix=s-,c-,d-,i-,t-,e-,a-
+    set cscopequickfix=
+endif
 
 "let pat_fname='\v^.*(\s|\W|^)(([/]?(\w|(\$[{]?\w+[}]?)|[~]?|[.-]))+)(\W|\s|$).*$'
 let pat_fname='\v^.*(\s|[^-0-9a-zA-Z_/.~{}]|^)(([/]?(\w|\d|(\$[{]?\w+[}]?)|[-~.]))+).*$'

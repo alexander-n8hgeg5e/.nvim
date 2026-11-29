@@ -26,7 +26,7 @@ endfunction
 
 
 function! DirChanged()
-if filereadable("cscope.out")
+if exists(":cscope") == 2 && filereadable("cscope.out")
     silent! cs add cscope.out
 endif
 endfunction

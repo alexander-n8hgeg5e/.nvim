@@ -6,7 +6,11 @@ command! -nargs=+ -complete=command R let @r=""|redir @r | execute <q-args> | re
 "command! -nargs=+ -complete=command Redir let s:reg = @@ | redir @"> | execute <q-args> | redir END
 command! C call calendar#show(1)<CR>
 
-command! -nargs=+ -complete=cscope Cscopefind call Cscopefind(<f-args>)
+if exists('+cscopetag')
+    command! -nargs=+ -complete=cscope Cscopefind call Cscopefind(<f-args>)
+else
+    command! -nargs=+ Cscopefind call Cscopefind(<f-args>)
+endif
 
 " Insert a newline after each specified string (or before if use '!').
 " If no arguments, use previous search.
