@@ -52,7 +52,7 @@ function! Set_common_cubset_color()
         call Set_Common_Tabline_Color()
         hi    PmenuSel           guifg=#000000  guibg=#00ff00
         hi    Pmenu              guifg=#ffffff  guibg=#000000
-        highlight TermCursor guibg=#ff3300 guifg=#00ffff ctermfg=cyan ctermbg=red gui=None cterm=None
+        highlight TermCursor guibg=#00ff00 guifg=#00ffff ctermfg=cyan ctermbg=red gui=None cterm=None
         hi    StatusLineTermNC  guifg=#4400ff  guibg=#ffff00
         highlight StatusLineNC guifg=bg guibg=fg
         hi    StatusLineTerm    guifg=#4400ff  guibg=#999900
